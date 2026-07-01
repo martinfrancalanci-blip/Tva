@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSFiddle w5hfpt2L</title>
+
+  <style>
+    
+  </style>
+
+  
+</head>
+<body>
+  <!DOCTYPE html>
+<htmlhtml lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Les Échamps de Villeneuve</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap');
+  :root{--vert:#2D5016;--vert2:#4A7C2F;--creme:#F7F3EC;--terre:#C4843A;--terre2:#E8A55A;--gris:#6B6B5E;--blanc:#FFFFFF;--ombre:rgba(45,80,22,0.10);--danger:#C0392B;--rayon:12px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--creme);color:#1A1A10;min-height:100vh;max-width:480px;margin:0 auto}
+  header{background:var(--vert);color:var(--creme);padding:18px 20px 14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px var(--ombre)}
+  header h1{font-family:'DM Serif Display',serif;font-size:1.3rem;letter-spacing:.01em}
+  header p{font-size:.78rem;opacity:.75;margin-top:2px}
+  nav{display:flex;background:var(--vert);border-top:1px solid rgba(255,255,255,.12)}
+  nav button{flex:1;background:none;border:none;color:rgba(247,243,236,.65);padding:10px 4px 12px;font-size:.72rem;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:3px}
+  nav button .ico{font-size:1.1rem}
+  nav button.active{color:var(--terre2);border-bottom-color:var(--terre2)}
+  .page{display:none;padding:16px}
+  .page.active{display:block}
+  .section-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--vert);margin-bottom:12px}
+  .card{background:var(--blanc);border-radius:var(--rayon);padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 6px var(--ombre)}
+  label{font-size:.78rem;font-weight:600;color:var(--gris);display:block;margin-bottom:4px;margin-top:12px}
+  label:first-child{margin-top:0}
+  input[type=text],input[type=number],select{width:100%;border:1.5px solid #DDD8CC;border-radius:8px;padding:10px 12px;font-size:.95rem;font-family:'DM Sans',sans-serif;background:var(--creme);color:#1A1A10;outline:none;transition:border .2s}
+  input:focus,select:focus{border-color:var(--vert2)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:8px;padding:11px 18px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:filter .15s,transform .1s}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--vert);color:var(--blanc)}
+  .btn-secondary{background:var(--creme);color:var(--vert);border:1.5px solid var(--vert2)}
+  .btn-danger{background:#FFF0EE;color:var(--danger);border:1.5px solid #F5C6C2}
+  .btn-terre{background:var(--terre);color:var(--blanc)}
+  .btn-full{width:100%;margin-top:14px}
+  .btn-sm{padding:7px 12px;font-size:.8rem}
+  .calc-result{background:linear-gradient(135deg,var(--vert) 0%,var(--vert2) 100%);border-radius:var(--rayon);padding:18px;color:var(--blanc);margin-top:14px;display:none}
+  .calc-result.show{display:block}
+  .calc-result .big{font-family:'DM Serif Display',serif;font-size:2rem}
+  .calc-result .label-r{font-size:.75rem;opacity:.75}
+  .calc-result .divider{border:none;border-top:1px solid rgba(255,255,255,.2);margin:12px 0}
+  .calc-result .row-r{display:flex;justify-content:space-between;align-items:center;font-size:.88rem}
+  .calc-result .row-r .val{font-weight:600}
+  .mode-toggle{display:flex;background:#EDE9E0;border-radius:8px;padding:3px;margin-bottom:14px}
+  .mode-toggle button{flex:1;border:none;background:none;padding:8px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--gris);transition:all .2s}
+  .mode-toggle button.active{background:var(--vert);color:var(--blanc)}
+  .produit-item{background:var(--blanc);border-radius:var(--rayon);padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 5px var(--ombre);display:flex;align-items:center;gap:12px}
+  .produit-item .info{flex:1;min-width:0}
+  .produit-item .nom{font-weight:600;font-size:.93rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .produit-item .cat{font-size:.73rem;color:var(--gris);margin-top:2px}
+  .produit-item .prix{text-align:right}
+  .produit-item .ttc{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--vert)}
+  .produit-item .ht{font-size:.75rem;color:var(--gris)}
+  .produit-item .actions{display:flex;gap:6px}
+  .badge-tva{display:inline-block;background:var(--terre2);color:var(--blanc);font-size:.68rem;font-weight:700;border-radius:20px;padding:2px 8px;margin-left:6px}
+  .cat-filter{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+  .cat-filter::-webkit-scrollbar{display:none}
+  .cat-btn{border:none;border-radius:20px;padding:6px 14px;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s;background:var(--blanc);color:var(--gris);box-shadow:0 1px 4px var(--ombre)}
+  .cat-btn.active{background:var(--vert);color:var(--blanc)}
+  .tva-item{display:flex;align-items:center;background:var(--blanc);border-radius:var(--rayon);padding:12px 14px;margin-bottom:8px;gap:12px;box-shadow:0 1px 5px var(--ombre)}
+  .tva-item .tva-name{flex:1;font-weight:600}
+  .tva-item .tva-pct{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--terre)}
+  .export-preview{background:var(--blanc);border-radius:var(--rayon);padding:14px;margin-bottom:14px;max-height:320px;overflow-y:auto;font-size:.82rem;line-height:1.7;box-shadow:0 1px 6px var(--ombre)}
+  .export-preview table{width:100%;border-collapse:collapse}
+  .export-preview th{background:var(--vert);color:var(--blanc);padding:6px 8px;text-align:left;font-size:.78rem}
+  .export-preview td{padding:6px 8px;border-bottom:1px solid #EDE9E0}
+  .export-preview tr:nth-child(even) td{background:var(--creme)}
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:flex-end;justify-content:center}
+  .modal-overlay.open{display:flex}
+  .modal{background:var(--blanc);border-radius:20px 20px 0 0;padding:20px 20px 32px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto}
+  .modal h2{font-family:'DM Serif Display',serif;font-size:1.2rem;margin-bottom:16px;color:var(--vert)}
+  .modal-actions{display:flex;gap:8px;margin-top:16px}
+  .modal-actions .btn{flex:1}
+  .empty{text-align:center;padding:40px 20px;color:var(--gris)}
+  .empty .ico-big{font-size:2.8rem;margin-bottom:10px}
+  .empty p{font-size:.88rem;line-height:1.5}
+  .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--vert);color:var(--blanc);padding:10px 22px;border-radius:24px;font-size:.85rem;font-weight:600;opacity:0;transition:all .3s;z-index:999;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🐑 Les Échamps de Villeneuve</h1>
+  <p>Gestion des tarifs HT · TTC</p>
+</header>
+<nav>
+  <button class="active" onclick="showPage('produits')"><span class="ico">🏷️</span>Produits</button>
+  <button onclick="showPage('calculatrice')"><span class="ico">🧮</span>Calcul</button>
+  <button onclick="showPage('tva')"><span class="ico">📊</span>TVA</button>
+  <button onclick="showPage('export')"><span class="ico">📤</span>Export</button>
+</nav>
+<div id="page-produits" class="page active">
+  <div class="cat-filter" id="catFilter"></div>
+  <div id="listeProduits"></div>
+  <button class="btn btn-primary btn-full" onclick="openModal('add')">+ Ajouter un produit</button>
+</div>
+<div id="page-calculatrice" class="page">
+  <div class="card">
+    <p class="section-title">Convertisseur HT ↔ TTC</p>
+    <div class="mode-toggle">
+      <button id="btnHT" class="active" onclick="setCalcMode('ht')">J'entre le HT</button>
+      <button id="btnTTC" onclick="setCalcMode('ttc')">J'entre le TTC</button>
+    </div>
+    <label id="calcLabel">Prix HT (€)</label>
+    <input type="number" id="calcMontant" placeholder="0,00" step="0.01" min="0" oninput="calculer()">
+    <label>Taux de TVA</label>
+    <select id="calcTva" onchange="calculer()"></select>
+    <div class="calc-result" id="calcResult">
+      <div class="label-r" id="resLabel">Prix TTC</div>
+      <div class="big" id="resBig">—</div>
+      <hr class="divider">
+      <div class="row-r"><span>HT</span><span class="val" id="resHT">—</span></div>
+      <div class="row-r"><span>TVA</span><span class="val" id="resTVA">—</span></div>
+      <div class="row-r"><span>TTC</span><span class="val" id="resTTC">—</span></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <p class="section-title">Chercher un produit</p>
+    <input type="text" id="searchProduit" placeholder="Nom du produit…" oninput="searchCalc()">
+    <div id="searchResults" style="margin-top:10px"></div>
+  </div>
+</div>
+<div id="page-tva" class="page">
+  <div id="listeTva"></div>
+  <div class="card" style="margin-top:4px">
+    <p class="section-title">Ajouter un taux</p>
+    <label>Nom</label>
+    <input type="text" id="tvaNom" placeholder="ex: Réduit agricole">
+    <label>Taux (%)</label>
+    <input type="number" id="tvaPct" placeholder="ex: 2.1" step="0.1" min="0" max="100">
+    <button class="btn btn-primary btn-full" onclick="ajouterTva()">Ajouter ce taux</button>
+  </div>
+</div>
+<div id="page-export" class="page">
+  <div class="card">
+    <p class="section-title">Aperçu du catalogue</p>
+    <div class="export-preview" id="exportPreview"></div>
+    <div class="row2">
+      <button class="btn btn-terre" onclick="exportCSV()">📥 CSV / Excel</button>
+      <button class="btn btn-primary" onclick="exportPrint()">🖨️ Imprimer</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <h2 id="modalTitle">Nouveau produit</h2>
+    <label>Nom du produit</label>
+    <input type="text" id="pNom" placeholder="ex: Agneau de lait">
+    <label>Catégorie</label>
+    <input type="text" id="pCat" placeholder="ex: Viande, Fromage…" list="catSuggestions">
+    <datalist id="catSuggestions"></datalist>
+    <label>Taux de TVA</label>
+    <select id="pTva"></select>
+    <div class="row2">
+      <div><label>Prix HT (€)</label><input type="number" id="pHT" placeholder="0,00" step="0.01" min="0" oninput="syncPrix('ht')"></div>
+      <div><label>Prix TTC (€)</label><input type="number" id="pTTC" placeholder="0,00" step="0.01" min="0" oninput="syncPrix('ttc')"></div>
+    </div>
+    <label>Unité (optionnel)</label>
+    <input type="text" id="pUnite" placeholder="ex: kg, litre, pièce">
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal()">Annuler</button>
+      <button class="btn btn-primary" id="modalSaveBtn" onclick="sauvegarderProduit()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let tvas=JSON.parse(localStorage.getItem('tvas')||'null')||[{id:1,nom:'TVA 5,5% (alimentaire)',pct:5.5},{id:2,nom:'TVA 20% (standard)',pct:20}];
+let produits=JSON.parse(localStorage.getItem('produits')||'null')||[{id:1,nom:'Agneau de lait',cat:'Viande',tvaId:1,ht:18.50,unite:'kg'},{id:2,nom:'Fromage de brebis',cat:'Fromage',tvaId:1,ht:12.00,unite:'pièce'},{id:3,nom:'Laine brute',cat:'Textile',tvaId:2,ht:5.00,unite:'kg'}];
+let nextTvaId=Math.max(...tvas.map(t=>t.id),0)+1;
+let nextProdId=Math.max(...produits.map(p=>p.id),0)+1;
+let editId=null,catActive='Tous',calcMode='ht';
+function save(){localStorage.setItem('tvas',JSON.stringify(tvas));localStorage.setItem('produits',JSON.stringify(produits))}
+function getTva(id){return tvas.find(t=>t.id===id)||tvas[0]}
+function ht2ttc(ht,pct){return ht*(1+pct/100)}
+function ttc2ht(ttc,pct){return ttc/(1+pct/100)}
+function fmt(n){return n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');const idx=['produits','calculatrice','tva','export'].indexOf(name);document.querySelectorAll('nav button')[idx].classList.add('active');if(name==='produits')renderProduits();if(name==='tva')renderTva();if(name==='calculatrice')populateCalcTva();if(name==='export')renderExport()}
+function cats(){const s=new Set(produits.map(p=>p.cat));return['Tous',...Array.from(s).sort()]}
+function renderProduits(){const cf=document.getElementById('catFilter');cf.innerHTML=cats().map(c=>`<button class="cat-btn ${c===catActive?'active':''}" onclick="filterCat('${c}')">${c}</button>`).join('');const filtrés=catActive==='Tous'?produits:produits.filter(p=>p.cat===catActive);const el=document.getElementById('listeProduits');if(!filtrés.length){el.innerHTML=`<div class="empty"><div class="ico-big">🌿</div><p>Aucun produit.<br>Appuyez sur le bouton pour en ajouter un.</p></div>`;return}el.innerHTML=filtrés.map(p=>{const tva=getTva(p.tvaId);const ttc=ht2ttc(p.ht,tva.pct);const unite=p.unite?` / ${p.unite}`:'';return`<div class="produit-item"><div class="info"><div class="nom">${p.nom} <span class="badge-tva">${tva.pct}%</span></div><div class="cat">${p.cat}${unite}</div></div><div class="prix"><div class="ttc">${fmt(ttc)}</div><div class="ht">HT ${fmt(p.ht)}</div></div><div class="actions"><button class="btn btn-secondary btn-sm" onclick="openModal('edit',${p.id})">✏️</button><button class="btn btn-danger btn-sm" onclick="supprimerProduit(${p.id})">🗑</button></div></div>`}).join('')}
+function filterCat(c){catActive=c;renderProduits()}
+function openModal(mode,id){editId=null;document.getElementById('pNom').value='';document.getElementById('pCat').value='';document.getElementById('pHT').value='';document.getElementById('pTTC').value='';document.getElementById('pUnite').value='';const sel=document.getElementById('pTva');sel.innerHTML=tvas.map(t=>`<option value="${t.id}">${t.nom}</option>`).join('');const dl=document.getElementById('catSuggestions');dl.innerHTML=cats().filter(c=>c!=='Tous').map(c=>`<option value="${c}">`).join('');if(mode==='edit'&&id){editId=id;const p=produits.find(x=>x.id===id);document.getElementById('modalTitle').textContent='Modifier le produit';document.getElementById('modalSaveBtn').textContent='Enregistrer';document.getElementById('pNom').value=p.nom;document.getElementById('pCat').value=p.cat;sel.value=p.tvaId;document.getElementById('pHT').value=p.ht;const tva=getTva(p.tvaId);document.getElementById('pTTC').value=ht2ttc(p.ht,tva.pct).toFixed(2);document.getElementById('pUnite').value=p.unite||''}else{document.getElementById('modalTitle').textContent='Nouveau produit';document.getElementById('modalSaveBtn').textContent='Ajouter'}document.getElementById('modalOverlay').classList.add('open')}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open')}
+function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal()}
+function syncPrix(from){const tvaId=parseInt(document.getElementById('pTva').value);const tva=getTva(tvaId);if(from==='ht'){const ht=parseFloat(document.getElementById('pHT').value);if(!isNaN(ht))document.getElementById('pTTC').value=ht2ttc(ht,tva.pct).toFixed(2)}else{const ttc=parseFloat(document.getElementById('pTTC').value);if(!isNaN(ttc))document.getElementById('pHT').value=ttc2ht(ttc,tva.pct).toFixed(2)}}
+function sauvegarderProduit(){const nom=document.getElementById('pNom').value.trim();const cat=document.getElementById('pCat').value.trim()||'Divers';const tvaId=parseInt(document.getElementById('pTva').value);const ht=parseFloat(document.getElementById('pHT').value);const unite=document.getElementById('pUnite').value.trim();if(!nom||isNaN(ht)){toast('⚠️ Nom et prix HT obligatoires');return}if(editId){const p=produits.find(x=>x.id===editId);Object.assign(p,{nom,cat,tvaId,ht,unite});toast('✅ Produit modifié')}else{produits.push({id:nextProdId++,nom,cat,tvaId,ht,unite});toast('✅ Produit ajouté')}save();closeModal();renderProduits()}
+function supprimerProduit(id){if(!confirm('Supprimer ce produit ?'))return;produits=produits.filter(p=>p.id!==id);save();renderProduits();toast('🗑 Produit supprimé')}
+function populateCalcTva(){const sel=document.getElementById('calcTva');sel.innerHTML=tvas.map(t=>`<option value="${t.pct}">${t.nom}</option>`).join('');calculer()}
+function setCalcMode(m){calcMode=m;document.getElementById('btnHT').classList.toggle('active',m==='ht');document.getElementById('btnTTC').classList.toggle('active',m==='ttc');document.getElementById('calcLabel').textContent=m==='ht'?'Prix HT (€)':'Prix TTC (€)';document.getElementById('calcMontant').value='';document.getElementById('calcResult').classList.remove('show')}
+function calculer(){const val=parseFloat(document.getElementById('calcMontant').value);const pct=parseFloat(document.getElementById('calcTva').value);if(isNaN(val)||val<0){document.getElementById('calcResult').classList.remove('show');return}let ht,ttc;if(calcMode==='ht'){ht=val;ttc=ht2ttc(val,pct)}else{ttc=val;ht=ttc2ht(val,pct)}const tvaVal=ttc-ht;document.getElementById('resBig').textContent=fmt(calcMode==='ht'?ttc:ht);document.getElementById('resLabel').textContent=calcMode==='ht'?'Prix TTC':'Prix HT';document.getElementById('resHT').textContent=fmt(ht);document.getElementById('resTVA').textContent=fmt(tvaVal);document.getElementById('resTTC').textContent=fmt(ttc);document.getElementById('calcResult').classList.add('show')}
+function searchCalc(){const q=document.getElementById('searchProduit').value.toLowerCase();const el=document.getElementById('searchResults');if(!q){el.innerHTML='';return}const res=produits.filter(p=>p.nom.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q));if(!res.length){el.innerHTML='<p style="color:var(--gris);font-size:.83rem">Aucun produit trouvé</p>';return}el.innerHTML=res.map(p=>{const tva=getTva(p.tvaId);const ttc=ht2ttc(p.ht,tva.pct);const unite=p.unite?` / ${p.unite}`:'';return`<div class="produit-item" style="margin-bottom:8px"><div class="info"><div class="nom">${p.nom}</div><div class="cat">${p.cat}${unite} · ${tva.pct}%</div></div><div class="prix"><div class="ttc">${fmt(ttc)}</div><div class="ht">HT ${fmt(p.ht)}</div></div></div>`}).join('')}
+function renderTva(){document.getElementById('listeTva').innerHTML=tvas.map(t=>`<div class="tva-item"><div class="tva-name">${t.nom}</div><div class="tva-pct">${t.pct}%</div>${tvas.length>1?`<button class="btn btn-danger btn-sm" onclick="supprimerTva(${t.id})">🗑</button>`:''}</div>`).join('')}
+function ajouterTva(){const nom=document.getElementById('tvaNom').value.trim();const pct=parseFloat(document.getElementById('tvaPct').value);if(!nom||isNaN(pct)||pct<0||pct>100){toast('⚠️ Nom et taux valides requis');return}tvas.push({id:nextTvaId++,nom,pct});document.getElementById('tvaNom').value='';document.getElementById('tvaPct').value='';save();renderTva();toast('✅ Taux ajouté')}
+function supprimerTva(id){if(produits.some(p=>p.tvaId===id)){toast('⚠️ Ce taux est utilisé par des produits');return}if(!confirm('Supprimer ce taux de TVA ?'))return;tvas=tvas.filter(t=>t.id!==id);save();renderTva();toast('🗑 Taux supprimé')}
+function renderExport(){const rows=produits.map(p=>{const tva=getTva(p.tvaId);const ttc=ht2ttc(p.ht,tva.pct);return`<tr><td>${p.nom}</td><td>${p.cat}</td><td>${p.ht.toFixed(2)} €</td><td>${tva.pct}%</td><td><strong>${ttc.toFixed(2)} €</strong></td><td>${p.unite||'-'}</td></tr>`}).join('');document.getElementById('exportPreview').innerHTML=`<table><thead><tr><th>Produit</th><th>Catégorie</th><th>HT</th><th>TVA</th><th>TTC</th><th>Unité</th></tr></thead><tbody>${rows}</tbody></table>`}
+function exportCSV(){const header='Produit;Catégorie;Prix HT (€);TVA (%);Prix TTC (€);Unité\n';const rows=produits.map(p=>{const tva=getTva(p.tvaId);const ttc=ht2ttc(p.ht,tva.pct);return`${p.nom};${p.cat};${p.ht.toFixed(2)};${tva.pct};${ttc.toFixed(2)};${p.unite||''}`}).join('\n');const blob=new Blob(['\uFEFF'+header+rows],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`echamps-villeneuve-${new Date().toISOString().slice(0,10)}.csv`;a.click();toast('📥 Fichier CSV téléchargé')}
+function exportPrint(){const w=window.open('','_blank');const rows=produits.map(p=>{const tva=getTva(p.tvaId);const ttc=ht2ttc(p.ht,tva.pct);return`<tr><td>${p.nom}</td><td>${p.cat}</td><td>${p.ht.toFixed(2)} €</td><td>${tva.pct}%</td><td><strong>${ttc.toFixed(2)} €</strong></td><td>${p.unite||'-'}</td></tr>`}).join('');w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Les Échamps de Villeneuve</title><style>body{font-family:Arial,sans-serif;padding:20px}h1{color:#2D5016}table{width:100%;border-collapse:collapse;margin-top:20px}th{background:#2D5016;color:#fff;padding:8px}td{padding:7px;border-bottom:1px solid #ddd}tr:nth-child(even){background:#f7f3ec}@media print{button{display:none}}</style></head><body><h1>🐑 Catalogue des prix — Les Échamps de Villeneuve</h1><p>Généré le ${new Date().toLocaleDateString('fr-FR')}</p><table><thead><tr><th>Produit</th><th>Catégorie</th><th>HT</th><th>TVA</th><th>TTC</th><th>Unité</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+renderProduits();
+</script>
+</body>
+</html>
+
+  <script>
+    
+  </script>
+</body>
+</html>
